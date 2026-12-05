@@ -1,14 +1,12 @@
 const mongoose = require("mongoose");
-const dotenv = require("dotenv");
-dotenv.config();
 
 async function connectDB() {
   try {
-    await mongoose.connect(process.env.MONGO_URL);
+    await mongoose.connect("mongodb+srv://batman30jan2002_db_user:mv4gjDqOVpI7kr4e@backend-cluster.bc9wsrt.mongodb.net/WeChatApp")
   } catch (error) {
-    console.log("Error while connecting to the database", error);
-    throw new Error(error);
+    console.error("Error connecting to MongoDB:", error);
+    throw error;
   }
 }
 
-export default connectDB;
+module.exports = connectDB;

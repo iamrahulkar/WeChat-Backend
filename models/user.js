@@ -44,10 +44,9 @@ const userSchema = new Schema(
       type: Boolean,
       default: false,
     },
-
     lastSeen: {
       type: Date,
-      default: null,
+      default: Date.now,
     },
   },
   { timestamps: true },

@@ -2,6 +2,10 @@ const express = require("express");
 const app = express();
 const cors = require("cors");
 const authRouter = require("./routes/auth");
+const connectDB = require("./config/database");
+const initializeSocket = require("./socket/socket");
+const dotenv = require("dotenv");
+dotenv.config();
 
 const PORT = 3000;
 
@@ -14,6 +18,14 @@ app.get("/", (req, res) => {
   res.send("app is working");
 });
 
-app.listen(PORT, () => {
-  console.log("server is listening to the port 3000");
-});
+connectDB()
+  .then(() => {
+    console.log("Database connected successfully");
+    const server = app.listen(PORT, () => {
+      console.log(`Server is running on port ${PORT}`);
+    });
+    const io = initializeSocket(server);
+  })
+  .catch((error) => {
+    console.log("Error while connecting to the database", error);
+  });

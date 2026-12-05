@@ -6,7 +6,7 @@ const generateToken = (user) => {
   const { password, ...userData } = user;
 
   const token = jwt.sign({ user: userData }, process.env.JWT_SECRET, {
-    expiresIn: "1m",
+    expiresIn: "30d",
   });
 
   return token;
