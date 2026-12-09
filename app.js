@@ -5,6 +5,7 @@ const authRouter = require("./routes/auth");
 const connectDB = require("./config/database");
 const initializeSocket = require("./socket/socket");
 const dotenv = require("dotenv");
+const mediaUploadRouter = require("./routes/media");
 dotenv.config();
 
 const PORT = 3000;
@@ -13,6 +14,7 @@ app.use(express.json());
 app.use(cors());
 
 app.use("/auth", authRouter);
+app.use("/api/media", mediaUploadRouter);
 
 app.get("/", (req, res) => {
   res.send("app is working");
