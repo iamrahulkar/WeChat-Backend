@@ -3,7 +3,6 @@ const generateToken = require("../utils/generateToken");
 
 function registerUserEvents(socket) {
   socket.on("updateProfile", async (data, callback) => {
-    console.log("Profile update request:", socket.id);
 
     try {
       const { name, avatar } = data;
