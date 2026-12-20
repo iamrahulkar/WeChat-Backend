@@ -3,7 +3,6 @@ const generateToken = require("../utils/generateToken");
 
 function registerUserEvents(socket) {
   socket.on("updateProfile", async (data, callback) => {
-
     try {
       const { name, avatar } = data;
 
@@ -50,4 +49,42 @@ function registerUserEvents(socket) {
   });
 }
 
-module.exports = registerUserEvents;
+function getContactsEvent(socket) {
+  socket.on("get_contacts", async (callback) => {
+    try {
+      const currentUserId = socket.data.user._doc._id;
+
+      if (!currentUserId) {
+        throw new Error("Unauthorized");
+      }
+
+      const allUsers = await User.find(
+        { _id: { $ne: currentUserId } },
+        { password: 0 },
+      ).lean();
+
+      const contacts = allUsers.map((user) => {
+        return {
+          id: user._id.toString(),
+          name: user.name,
+          email: user.email,
+          avatar: user.avatar,
+        };
+      });
+
+      return callback?.({
+        success: true,
+        data: contacts,
+      });
+    } catch (error) {
+      console.error("Get contacts error:", error);
+
+      return callback?.({
+        success: false,
+        msg: "Error while getting contacts",
+      });
+    }
+  });
+}
+
+module.exports = { registerUserEvents, getContactsEvent };
