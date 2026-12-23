@@ -150,8 +150,6 @@ function registerChatEvents(socket) {
     try {
       const currentUserId = socket.data.userId;
 
-      console.log(socket.data.userId);
-
       if (!currentUserId) {
         throw new Error("Unauthorized");
       }
