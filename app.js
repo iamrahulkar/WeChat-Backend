@@ -6,6 +6,7 @@ const connectDB = require("./config/database");
 const initializeSocket = require("./socket/socket");
 const dotenv = require("dotenv");
 const mediaUploadRouter = require("./routes/media");
+const conversationRouter = require("./routes/conversation");
 dotenv.config();
 
 const PORT = 3000;
@@ -15,6 +16,7 @@ app.use(cors());
 
 app.use("/auth", authRouter);
 app.use("/api/media", mediaUploadRouter);
+app.use("/api/conversations", conversationRouter);
 
 app.get("/", (req, res) => {
   res.send("app is working");
